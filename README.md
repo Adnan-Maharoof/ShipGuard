@@ -1,5 +1,10 @@
 # ShipGuard
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-ShipGuard-FF6B00?style=for-the-badge&logo=vercel)](https://ship-guard-tau.vercel.app/)
+
+[Live Dashboard](https://ship-guard-tau.vercel.app/) |
+[API Documentation](https://ship-guard-tau.vercel.app/docs)
+
 **Which orders should a dispatch team review before shipment?** ShipGuard scores the risk of a late delivery, highlights the five factors that most influenced the score, and suggests a next step for a human reviewer.
 
 [Training notebook](notebook/01_data_understanding.ipynb) · [FastAPI service](main.py) · [Dashboard](frontend/) · [Run locally](#run-locally)
@@ -13,20 +18,20 @@ The sample order has a 15-day delivery window and a destination in Rio de Janeir
 On the latest 14,471 orders in the test set, ShipGuard flagged **2,182** orders for review. Of those, **159** arrived late. That translates to roughly **one late order per 14 reviews**, compared with one per 23 orders across the full test set.
 
 | Actual outcome | Flagged | Not flagged |
-| --- | ---: | ---: |
-| Late | 159 | 461 |
-| On time | 2,023 | 11,828 |
+| -------------- | ------: | ----------: |
+| Late           |     159 |         461 |
+| On time        |   2,023 |      11,828 |
 
 The model detected **25.65%** of late deliveries, with **7.29% precision**. The large number of false alerts makes the cost of each review important. The current model is a prototype for exploring prioritization. Automatic expediting would require stronger evidence of benefit.
 
-| Test metric | Result |
-| --- | ---: |
-| Average precision | 0.0808 |
+| Test metric                                     | Result |
+| ----------------------------------------------- | -----: |
+| Average precision                               | 0.0808 |
 | Late-class prevalence (random ranking baseline) | 0.0428 |
-| ROC-AUC | 0.6681 |
-| F1 for late deliveries | 0.1135 |
-| Brier score | 0.0431 |
-| Accuracy | 82.83% |
+| ROC-AUC                                         | 0.6681 |
+| F1 for late deliveries                          | 0.1135 |
+| Brier score                                     | 0.0431 |
+| Accuracy                                        | 82.83% |
 
 An always-on-time classifier would reach 95.72% accuracy and miss every delay. This is why the project emphasizes ranking quality, precision, and recall.
 
@@ -94,12 +99,12 @@ An order is late when its actual delivery **calendar date** falls after the prom
 
 The notebook joins orders, customers, order items, sellers, products and geolocation. It aggregates item-level data before modeling so each order contributes one row.
 
-| Feature group | Inputs |
-| --- | --- |
-| Timing | Promised days, purchase weekday, month and hour |
-| Order | Total price, freight, item count, seller count and distinct products |
-| Geography | Customer state and mean, maximum and minimum seller-to-customer distances |
-| Parcel | Total weight, total volume and heaviest item |
+| Feature group | Inputs                                                                    |
+| ------------- | ------------------------------------------------------------------------- |
+| Timing        | Promised days, purchase weekday, month and hour                           |
+| Order         | Total price, freight, item count, seller count and distinct products      |
+| Geography     | Customer state and mean, maximum and minimum seller-to-customer distances |
+| Parcel        | Total weight, total volume and heaviest item                              |
 
 ZIP-prefix coordinates approximate geographic distance. Actual road routes may differ. The pipeline imputes missing numerical inputs with training medians, standardizes numerical features and one-hot encodes the customer state. Actual delivery and carrier handoff timestamps are excluded from prediction inputs.
 
@@ -107,18 +112,18 @@ ZIP-prefix coordinates approximate geographic distance. Actual road routes may d
 
 Orders were sorted by purchase time, with boundaries at the 70th and 85th percentiles. Training and validation only included orders delivered before the next period began. This kept future outcomes out of earlier decisions and excluded 5,029 orders crossing those boundaries. The exclusion can underrepresent slower deliveries near a cutoff.
 
-| Split | Orders | Late rate |
-| --- | ---: | ---: |
-| Training | 64,429 | 6.81% |
-| Validation | 12,541 | 4.28% |
-| Test | 14,471 | 4.28% |
+| Split      | Orders | Late rate |
+| ---------- | -----: | --------: |
+| Training   | 64,429 |     6.81% |
+| Validation | 12,541 |     4.28% |
+| Test       | 14,471 |     4.28% |
 
-| Candidate | Validation average precision |
-| --- | ---: |
-| Decision tree | 0.0565 |
-| Random forest | 0.1157 |
-| Logistic regression | 0.1183 |
-| **Tuned logistic regression** | **0.1232** |
+| Candidate                     | Validation average precision |
+| ----------------------------- | ---------------------------: |
+| Decision tree                 |                       0.0565 |
+| Random forest                 |                       0.1157 |
+| Logistic regression           |                       0.1183 |
+| **Tuned logistic regression** |                   **0.1232** |
 
 The tuning search compared four regularization settings and two class-weight options. The best validation average precision came from `C=0.01` and `class_weight=None`. Maximizing validation F1 selected a threshold of 0.1303. F1 fell from 0.2110 on validation to 0.1135 on test. Future evaluation should check performance across multiple time windows and compare thresholds under a fixed review budget.
 
