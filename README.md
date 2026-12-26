@@ -149,3 +149,22 @@ At a hypothetical 30% success rate, R$100 per prevented delay and R$1 per review
 Download the six Olist tables listed above and open the [notebook](notebook/01_data_understanding.ipynb) in Google Colab. Mount Google Drive if needed, then update the CSV and joblib paths to your own folder before running the cells in order. The [requirements file](requirements.txt) covers the inference service. Notebook visualization tools may require additional installation outside Colab.
 
 The raw CSV files are excluded from Git. Review the dataset terms before redistributing derived artifacts, including the SHAP background sample.
+
+## Dataset License and Attribution
+
+This project uses the Brazilian E-Commerce Public Dataset
+by Olist.
+
+- Dataset: [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+- Provider: Olist
+- License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+The dataset has been cleaned, aggregated and transformed
+for feature engineering, machine learning and visualization.
+
+Dataset-derived material shared in this repository is
+provided under CC BY-NC-SA 4.0.
+
+ShipGuard is an independent, non-commercial educational
+and portfolio project. It is not affiliated with or
+endorsed by Olist.
