@@ -32,6 +32,7 @@ shap_feature_names = bundle["shap_feature_names"]
 
 
 @app.get("/")
+@app.get("/api/health")
 def home():
     return {
         "message": "Welcome to ShipGuard API",
@@ -98,6 +99,7 @@ def explain_order(input_data):
 
 
 @app.post("/predict")
+@app.post("/api/predict")
 def predict(order: OrderInput):
 
     input_data = pd.DataFrame(
